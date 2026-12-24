@@ -1,0 +1,5 @@
+# Never upload local env files: they point at localhost
+.env
+.env.*
+node_modules
+dist
