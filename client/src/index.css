@@ -190,8 +190,8 @@ body {
 @layer components {
   .m-panel {
     width: calc(100% - 1.5rem);
-    max-width: 80rem;
-    margin: 6rem auto 3rem;
+    max-width: 1280px;
+    margin: 6rem auto 1.25rem;
     border-radius: 2.25rem;
     background: #FBFAFF;
     padding: 1.25rem;
@@ -213,3 +213,16 @@ body {
   transition-duration: 0.001ms !important;
   scroll-behavior: auto !important;
 }
+
+/*
+ * Fit to the screen: the whole interface is sized in rem, so on shorter desktop screens (most laptops)
+ * the root size steps down. The user's text-size preference (--user-font) still applies on top.
+ */
+html { font-size: calc(var(--user-font, 16px) * var(--fit, 1)); }
+@media (min-width: 1024px) and (max-height: 880px) { :root { --fit: 0.9; } }
+@media (min-width: 1024px) and (max-height: 780px) { :root { --fit: 0.84; } }
+@media (min-width: 1024px) and (max-height: 680px) { :root { --fit: 0.78; } }
+@media (min-width: 1024px) and (max-height: 600px) { :root { --fit: 0.74; } }
+
+/* Keep the panel's top margin inside full-height pages (otherwise it leaks out and adds a scrollbar). */
+:where(.min-h-screen) { display: flow-root; }

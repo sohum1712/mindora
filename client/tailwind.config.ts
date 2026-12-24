@@ -18,6 +18,7 @@ export default {
 			}
 		},
 		extend: {
+			maxWidth: { '6xl': '1152px', '7xl': '1280px' }, // fixed, so scaling text does not narrow the layout
 			fontFamily: { sans: ['"Plus Jakarta Sans Variable"', 'Plus Jakarta Sans', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
 			colors: {
 				border: 'hsl(var(--border))',

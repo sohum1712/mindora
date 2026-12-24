@@ -18,7 +18,7 @@ export const mergePrefs = (p?: Partial<Prefs> | null): Prefs => ({
 
 /** Applies appearance preferences to the document. */
 export const applyPrefs = (p: Prefs) => {
-  document.documentElement.style.fontSize = `${p.appearance.fontSize}px`;
+  document.documentElement.style.setProperty('--user-font', `${p.appearance.fontSize}px`);
   document.documentElement.classList.toggle('reduce-motion', p.appearance.reduceMotion);
   localStorage.setItem('mindora:prefs', JSON.stringify(p));
 };

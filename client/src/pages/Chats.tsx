@@ -116,7 +116,7 @@ export default function Chats() {
   return (
     <div className="min-h-screen bg-[#EBE8FF]">
       <Navigation />
-      <div className="m-panel !p-0 flex min-h-[78vh] overflow-hidden">
+      <div className="m-panel !p-0 !mb-3 flex h-[calc(100dvh-7rem)] min-h-[28rem] overflow-hidden">
         {/* List */}
         <aside className={`${activeId ? 'hidden md:flex' : 'flex'} w-full flex-col border-r-[1.5px] border-[#121214]/15 bg-white md:w-80 md:shrink-0`}>
           <div className="space-y-3 p-5">
@@ -124,7 +124,7 @@ export default function Chats() {
               <button onClick={openPicker} aria-label="New message" className="grid h-10 w-10 place-items-center rounded-full bg-[#121214] text-white hover:bg-black"><MessageSquarePlus size={18} /></button></div>
             <div className="relative"><Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#121214]/40" /><input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search conversations" className="w-full rounded-full border-[1.5px] border-[#121214]/20 bg-[#F7F5FF] py-2.5 pl-10 pr-4 text-sm focus:border-[#7C5CFC] focus:outline-none" /></div>
           </div>
-          <div className="flex-1 overflow-y-auto">
+          <div className="min-h-0 flex-1 overflow-y-auto">
             {error ? <div className="p-4"><ErrorBox message={error} onRetry={loadConvs} /></div> : !convs ? <PageLoading /> : filtered.length === 0 ? (
               <div className="p-8 text-center text-sm text-[#121214]/50">{convs.length ? 'No matches.' : 'No conversations yet. Start one with the + button.'}</div>
             ) : filtered.map((c) => (
@@ -138,7 +138,7 @@ export default function Chats() {
         </aside>
 
         {/* Thread */}
-        <section className={`${activeId ? 'flex' : 'hidden md:flex'} min-w-0 flex-1 flex-col bg-[#FBFAFF]`}>
+        <section className={`${activeId ? 'flex' : 'hidden md:flex'} min-h-0 min-w-0 flex-1 flex-col bg-[#FBFAFF]`}>
           {!active ? (
             <div className="grid flex-1 place-items-center p-8 text-center text-[#121214]/50"><div><MessageSquarePlus className="mx-auto mb-3" size={44} /><p className="font-bold text-[#121214]">Select a conversation</p><p className="text-sm">or start a new one with the + button</p></div></div>
           ) : (
@@ -148,7 +148,7 @@ export default function Chats() {
                 <Avatar name={active.with.name} role={active.with.role} size={40} />
                 <div><div className="font-extrabold">{active.with.name}</div><div className="text-xs capitalize text-[#121214]/50">{active.with.role}</div></div>
               </header>
-              <div className="flex-1 space-y-4 overflow-y-auto p-5" style={{ maxHeight: '58vh' }}>
+              <div className="min-h-0 flex-1 space-y-4 overflow-y-auto p-5">
                 {loadingThread ? <PageLoading /> : messages.length === 0 ? <p className="py-10 text-center text-sm text-[#121214]/50">Say hello 👋 — this is the start of your conversation.</p> : grouped.map((g) => (
                   <div key={g.day} className="space-y-2">
                     <div className="text-center text-[11px] font-bold uppercase tracking-wide text-[#121214]/35">{g.day}</div>

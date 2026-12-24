@@ -102,7 +102,7 @@ export default function Landing() {
             {/* Hero collage */}
             <motion.div initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.15, duration: 0.6 }} className="relative mx-auto w-full max-w-xl">
               <div className="relative overflow-hidden rounded-[2.25rem] border-[1.5px] border-[#121214] bg-gradient-to-br from-[#7C5CFC] to-[#3B2FA0] shadow-[10px_10px_0_#C6F135]">
-                <div className="relative aspect-[4/4.4] w-full">
+                <div className="relative aspect-[4/4.4] w-full lg:aspect-auto lg:h-[min(34rem,calc(100dvh-13rem))]">
                   <div className="absolute inset-0 grid place-items-center"><Brain size={150} className="text-white/25" strokeWidth={1.1} /></div>
                   {video && <video src={video} autoPlay loop muted playsInline className="absolute inset-0 h-full w-full object-cover" />}
                 </div>
