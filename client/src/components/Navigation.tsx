@@ -81,12 +81,12 @@ export default function Navigation() {
           <Logo tone="light" to="/" />
 
           {/* Desktop links */}
-          <div className="hidden items-center gap-1 md:flex">
+          <div className="hidden items-center gap-1 lg:flex">
             {items.map(({ name, href, icon: Icon }) => (
               <Link
                 key={name}
                 to={href}
-                className={`relative flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold transition-colors ${
+                className={`relative flex items-center gap-2 rounded-full px-3 py-2 text-sm font-semibold transition-colors xl:px-4 ${
                   isActive(href) ? 'text-white' : 'text-white/60 hover:text-white'
                 }`}
               >
@@ -97,7 +97,7 @@ export default function Navigation() {
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                   />
                 )}
-                <Icon size={16} />
+                <Icon size={16} className="hidden xl:block" />
                 {name}
                 {name === 'Messages' && unreadMsgs > 0 && (
                   <span className="grid h-5 min-w-5 place-items-center rounded-full bg-[#C6F135] px-1 text-[11px] font-extrabold text-[#121214]">{unreadMsgs}</span>
@@ -107,7 +107,7 @@ export default function Navigation() {
           </div>
 
           {/* Right side */}
-          <div className="hidden items-center gap-3 md:flex">
+          <div className="hidden shrink-0 items-center gap-3 lg:flex">
             {user && <NotificationBell />}
             {user ? (
               <div className="relative" ref={menuRef}>
@@ -118,9 +118,8 @@ export default function Navigation() {
                   <span className="grid h-10 w-10 place-items-center rounded-full bg-[#C6F135] text-sm font-extrabold text-[#121214]">
                     {initials(user.name)}
                   </span>
-                  <span className="leading-tight">
-                    <span className="block text-sm font-bold">Hi, {user.name.replace(/^(dr|prof|mr|mrs|ms)\.?\s+/i, '').split(' ')[0]}!</span>
-                    <span className="block max-w-[140px] truncate text-xs text-white/50">{user.email}</span>
+                  <span className="hidden whitespace-nowrap text-sm font-bold xl:block">
+                    Hi, {user.name.replace(/^(dr|prof|mr|mrs|ms)\.?\s+/i, '').split(' ')[0]}!
                   </span>
                   <ChevronDown size={16} className="text-white/60" />
                 </button>
@@ -161,7 +160,7 @@ export default function Navigation() {
             )}
           </div>
 
-          <button onClick={() => setOpen((v) => !v)} className="rounded-full p-2 text-white md:hidden" aria-label="Menu">
+          <button onClick={() => setOpen((v) => !v)} className="rounded-full p-2 text-white lg:hidden" aria-label="Menu">
             {open ? <X size={22} /> : <Menu size={22} />}
           </button>
         </div>
@@ -172,7 +171,7 @@ export default function Navigation() {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              className="overflow-hidden md:hidden"
+              className="overflow-hidden lg:hidden"
             >
               <div className="space-y-1 pb-3 pt-4">
                 {items.map(({ name, href, icon: Icon }) => (

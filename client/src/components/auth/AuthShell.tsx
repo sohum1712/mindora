@@ -49,8 +49,8 @@ export default function AuthShell({ title, subtitle, badge, wide, headline, chil
         {/* Form pane */}
         <main className="flex flex-col p-5 sm:p-10">
           <div className="mb-6 flex items-center justify-between">
-            <Link to="/role" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#121214]/60 hover:text-[#121214]">
-              <ArrowLeft size={16} /> Back
+            <Link to="/" className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#121214]/60 hover:text-[#121214]">
+              <ArrowLeft size={16} /> Back to home
             </Link>
             <div className="lg:hidden"><Logo tone="dark" /></div>
           </div>
