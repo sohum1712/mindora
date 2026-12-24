@@ -1,30 +1,23 @@
-# Optional Render blueprint (API + static site). Nothing is deployed until you connect this repo
-# and approve it in the Render dashboard. Fill secrets in the dashboard — never in this file.
+# Render blueprint for the API. The website is hosted on Vercel (root directory: client).
+# Fill the secrets in the Render dashboard, never in this file.
 services:
   - type: web
     name: mindora-api
     runtime: node
+    plan: free
     rootDir: server
     buildCommand: npm ci --omit=dev
     startCommand: node server.js
     healthCheckPath: /api/health
     envVars:
+      - { key: NODE_VERSION, value: "22" }
       - { key: NODE_ENV, value: production }
       - { key: TRUST_PROXY, value: "1" }
-      - { key: CORS_ORIGINS, sync: false }      # https://<your-static-site>
+      - { key: TZ, value: Asia/Kolkata }          # booking slots use the server's clock
+      - { key: CORS_ORIGINS, sync: false }        # https://<your-site>.vercel.app
       - { key: MONGODB_URI, sync: false }
       - { key: JWT_SECRET, generateValue: true }
       - { key: GEMINI_API_KEY, sync: false }
       - { key: GEMINI_MODEL, value: gemini-flash-lite-latest }
       - { key: TAVUS_API_KEY, sync: false }
       - { key: TAVUS_REPLICA_ID, sync: false }
-  - type: web
-    name: mindora-web
-    runtime: static
-    rootDir: client
-    buildCommand: npm ci && npm run build
-    staticPublishPath: dist
-    envVars:
-      - { key: VITE_API_BASE_URL, sync: false } # https://<mindora-api>.onrender.com/api
-    routes:
-      - { type: rewrite, source: /*, destination: /index.html }
