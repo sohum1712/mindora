@@ -1,0 +1,24 @@
+# Production-style stack:  docker compose up --build -d
+# MongoDB is NOT included — use MongoDB Atlas (set MONGODB_URI in server/.env).
+services:
+  api:
+    build: ./server
+    env_file: ./server/.env
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      TRUST_PROXY: "1"
+      # Browser origin(s) that may call the API directly (not needed when everything goes through nginx)
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
+    restart: unless-stopped
+    expose: ["3001"]
+
+  web:
+    build:
+      context: ./client
+      args:
+        VITE_API_BASE_URL: /api
+        VITE_TAVUS_REPLICA_ID: ${VITE_TAVUS_REPLICA_ID:-}
+    ports: ["8080:80"]
+    depends_on: [api]
+    restart: unless-stopped

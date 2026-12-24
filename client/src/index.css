@@ -1,0 +1,215 @@
+@import '@fontsource-variable/plus-jakarta-sans';
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Mindora design system. All colors are HSL.
+   Ink #121214 · Lavender #EBE8FF · Lime #C6F135 · Violet #7C5CFC · Teal #14B8A6 */
+
+@layer base {
+  :root {
+    --background: 248 100% 96%;
+    --foreground: 240 6% 7%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 240 6% 7%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 6% 7%;
+
+    --primary: 240 6% 7%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 70 88% 62%;
+    --secondary-foreground: 240 6% 7%;
+    --muted: 248 60% 94%;
+    --muted-foreground: 240 5% 40%;
+    --accent: 252 97% 68%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 357 75% 59%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 248 30% 86%;
+    --input: 248 30% 86%;
+    --ring: 252 97% 68%;
+    --radius: 1rem;
+
+    --mindora-primary: 240 6% 7%;          /* ink */
+    --mindora-primary-glow: 252 97% 68%;   /* violet */
+    --mindora-secondary: 70 88% 62%;       /* lime */
+    --mindora-secondary-glow: 173 80% 40%; /* teal */
+    --mindora-neutral: 248 100% 96%;       /* lavender */
+    --mindora-surface: 0 0% 100%;
+    --mindora-glass: 248 100% 94%;
+
+    --emotion-calm: 173 80% 40%;
+    --emotion-happy: 70 88% 55%;
+    --emotion-anxious: 38 95% 60%;
+    --emotion-sad: 252 97% 68%;
+    --emotion-excited: 330 85% 65%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(252 97% 68%) 0%, hsl(256 80% 52%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(0 0% 100% / 0.9) 0%, hsl(248 100% 96% / 0.7) 100%);
+    --gradient-glow: radial-gradient(ellipse at center, hsl(252 97% 68% / 0.3) 0%, transparent 70%);
+
+    --shadow-glow: 0 0 40px hsl(252 97% 68% / 0.35);
+    --shadow-card: 0 12px 32px hsl(252 60% 30% / 0.12);
+    --shadow-avatar: 0 0 60px hsl(252 97% 68% / 0.4);
+
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --sidebar-background: 240 6% 7%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 70 88% 62%;
+    --sidebar-primary-foreground: 240 6% 7%;
+    --sidebar-accent: 240 5% 16%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 240 5% 18%;
+    --sidebar-ring: 252 97% 68%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  }
+
+  h1, h2, h3, h4 { letter-spacing: -0.02em; font-weight: 800; }
+
+  /* Glass utilities */
+  .glass {
+    background: hsl(0 0% 100% / 0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--border));
+  }
+
+  .glass-strong {
+    background: hsl(var(--mindora-glass) / 0.2);
+    backdrop-filter: blur(40px);
+    border: 1px solid hsl(var(--border) / 0.3);
+  }
+
+  /* Glow effects */
+  .glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .glow-soft {
+    box-shadow: 0 0 20px hsl(var(--mindora-primary) / 0.2);
+  }
+
+  /* Avatar breathing animation */
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+  }
+
+  .breathe {
+    animation: breathe 4s ease-in-out infinite;
+  }
+
+  /* Floating animation */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  /* Gradient text */
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(252 97% 68%) 0%, hsl(256 80% 52%) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Mindora component utilities */
+  .m-card {
+    background: #fff;
+    border: 1.5px solid hsl(var(--foreground));
+    border-radius: 1.5rem;
+  }
+  .m-chip {
+    border: 1.5px solid hsl(var(--foreground));
+    border-radius: 1rem;
+  }
+  .m-lime-panel {
+    background: linear-gradient(110deg, #fff 0%, #fff 52%, #E4F66A 52.2%, #D7F24B 100%);
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--mindora-surface));
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--mindora-primary) / 0.3);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--mindora-primary) / 0.5);
+  }
+}
+/* --- Hide Google Translate banners & toolbar fully --- */
+.goog-te-banner-frame.skiptranslate,
+.goog-te-gadget-icon,
+#goog-gt-tt,
+#goog-gt-toolbar,
+.skiptranslate iframe {
+  display: none !important;
+  height: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+body {
+  top: 0 !important;
+  margin-top: 0 !important;
+  padding-top: 0 !important;
+}
+
+/* Page panel shared by all inner pages (same frame as the student dashboard) */
+@layer components {
+  .m-panel {
+    width: calc(100% - 1.5rem);
+    max-width: 80rem;
+    margin: 6rem auto 3rem;
+    border-radius: 2.25rem;
+    background: #FBFAFF;
+    padding: 1.25rem;
+    box-shadow: 0 30px 80px -30px rgba(60, 40, 160, 0.35);
+  }
+  @media (min-width: 640px) { .m-panel { padding: 2rem; } }
+  .m-title { @apply text-4xl sm:text-5xl font-extrabold text-[#121214]; }
+}
+
+@layer components {
+  /* Same lime split panel, but wins over `bg-card` on shadcn Card */
+  .m-lime-i { background: linear-gradient(110deg, #fff 0%, #fff 55%, #E4F66A 55.2%, #D7F24B 100%) !important; }
+}
+
+/* User preference: reduce motion */
+.reduce-motion *, .reduce-motion *::before, .reduce-motion *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.001ms !important;
+  scroll-behavior: auto !important;
+}

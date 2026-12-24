@@ -1,0 +1,35 @@
+{
+  "name": "mindora-backend",
+  "version": "1.0.0",
+  "description": "Backend for Mindora ",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "chatbot": "node chatbot.js",
+    "dev": "concurrently \"nodemon server.js\" \"nodemon chatbot.js\"",
+    "seed": "node scripts/seedPilotData.js",
+    "test:e2e": "node scripts/e2e-test.js",
+    "test": "echo \"no tests\" && exit 0",
+    "test:security": "node scripts/security-test.js",
+    "db:audit": "node scripts/db-audit.js"
+  },
+  "dependencies": {
+    "axios": "^1.6.2",
+    "bcryptjs": "^3.0.3",
+    "compression": "^1.8.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "express-rate-limit": "^7.1.5",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.6"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
